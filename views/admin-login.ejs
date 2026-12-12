@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login - GymFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="margin: 0; background-color: #09090b; font-family: sans-serif; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh;">
+  
+  <div style="background: #18181b; padding: 40px; border-radius: 16px; border: 1px solid #27272a; width: 100%; max-width: 400px; box-sizing: border-box;">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+      <i class="fa-solid fa-shield-halved" style="color: #f59e0b; font-size: 36px; margin-bottom: 12px;"></i>
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #fff;">Admin Authentication</h2>
+      <p style="color: #a1a1aa; font-size: 13px; margin: 6px 0 0 0;">Enter your credentials to access admin panel</p>
+    </div>
+
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+      <div style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 20px; text-align: center;">
+        <i class="fa-solid fa-triangle-exclamation"></i> <%= errorMessage %>
+      </div>
+    <% } %>
+
+    <form action="/admin-login" method="POST" style="display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #a1a1aa;">Username</label>
+        <input type="text" name="username" placeholder="Admin username" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #a1a1aa;">Password</label>
+        <input type="password" name="password" placeholder="••••••••" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+      </div>
+
+      <button type="submit" style="background: #f59e0b; color: #000; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; margin-top: 10px; transition: opacity 0.2s;">
+        <i class="fa-solid fa-right-to-bracket"></i> Login to Admin
+      </button>
+
+      <a href="/add-member" style="text-align: center; color: #a1a1aa; text-decoration: none; font-size: 13px; margin-top: 5px;">Back to Dashboard</a>
+    </form>
+
+  </div>
+
+</body>
+</html>

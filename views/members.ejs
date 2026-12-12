@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memberships Plans - GymFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="margin: 0; background-color: #09090b; font-family: sans-serif; color: #fff;">
+  <div class="app-layout" style="display: flex;">
+    
+    <!-- Sidebar المطور الجديد -->
+    <aside class="sidebar" style="background: #18181b; color: #fff; width: 260px; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; position: fixed; top: 0; left: 0; box-sizing: border-box; border-right: 1px solid #27272a;">
+      <div>
+        <div class="brand" style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+          <i class="fa-solid fa-bolt brand-icon" style="color: #f59e0b; font-size: 24px;"></i>
+          <h2 style="font-size: 20px; font-weight: 800; margin: 0;">GYM<span style="color: #f59e0b;">FLOW</span></h2>
+        </div>
+
+        <nav class="nav-menu" style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="/add-member" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-user-plus"></i> Add Member
+          </a>
+
+          <a href="/memberships" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #fff; background: #27272a; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-id-card" style="color: #f59e0b;"></i> Membership Plans
+          </a>
+
+          <a href="/settings" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+
+          <div class="admin-section" style="margin-top: 10px;">
+            <div class="admin-toggle" onclick="toggleAdminMenu()" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; cursor: pointer; font-weight: 600;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fa-solid fa-user-shield"></i> Admin
+              </div>
+              <i class="fa-solid fa-chevron-down" id="admin-arrow" style="font-size: 12px; transition: transform 0.3s;"></i>
+            </div>
+
+            <div id="admin-submenu" style="display: flex; flex-direction: column; gap: 6px; padding-left: 20px; margin-top: 8px; border-left: 2px solid #3f3f46;">
+              <a href="/overview" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-border-all"></i> Overview
+              </a>
+              <a href="/payments" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-wallet"></i> Payments
+              </a>
+              <a href="/attendance" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-calendar-check"></i> Attendance
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #27272a; padding-top: 20px;">
+        <div class="user-profile" style="display: flex; align-items: center; gap: 12px;">
+          <div class="avatar" style="width: 38px; height: 38px; background: #f59e0b; color: #000; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">M</div>
+          <div class="user-info">
+            <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #fff;">Eslam ElFiky</h4>
+          </div>
+        </div>
+
+        <button class="btn-logout" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px 16px; border-radius: 8px; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px;">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-left: 260px; padding: 40px; width: calc(100% - 260px); box-sizing: border-box;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div>
+          <h2 style="font-weight: 700; color: #fff; font-size: 24px; margin: 0 0 6px 0;">Membership Plans</h2>
+          <p style="color: #a1a1aa; margin: 0; font-size: 14px;">Manage subscription plans, duration, and pricing.</p>
+        </div>
+        <a href="/add-plan" style="background: #f59e0b; color: #000; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-plus"></i> ADD NEW PLAN
+        </a>
+      </div>
+
+      <!-- عرض كروت خطط الاشتراك -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+        <% if (typeof plans === 'undefined' || plans.length === 0) { %>
+          <!-- خطط افتراضية للعرض لو مفيش خطط في الداتا بيز -->
+          <div style="background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+              <h3 style="margin: 0; font-size: 18px; color: #fff;">1 Month Standard</h3>
+              <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">1 Month</span>
+            </div>
+            <div style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 20px;">
+              350 <span style="font-size: 14px; color: #a1a1aa; font-weight: 600;">EGP</span>
+            </div>
+            <div style="display: flex; gap: 10px; border-top: 1px solid #27272a; padding-top: 16px;">
+              <a href="#" style="flex: 1; text-align: center; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 8px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </a>
+              <button style="flex: 1; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+
+          <div style="background: #18181b; border: 1px solid #f59e0b; border-radius: 12px; padding: 24px; position: relative;">
+            <div style="position: absolute; top: -12px; right: 20px; background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;">Popular</div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+              <h3 style="margin: 0; font-size: 18px; color: #fff;">3 Months Special</h3>
+              <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">3 Months</span>
+            </div>
+            <div style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 20px;">
+              900 <span style="font-size: 14px; color: #a1a1aa; font-weight: 600;">EGP</span>
+            </div>
+            <div style="display: flex; gap: 10px; border-top: 1px solid #27272a; padding-top: 16px;">
+              <a href="#" style="flex: 1; text-align: center; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 8px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </a>
+              <button style="flex: 1; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        <% } else { %>
+          <% plans.forEach(plan => { %>
+            <div style="background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                <h3 style="margin: 0; font-size: 18px; color: #fff;"><%= plan.title %></h3>
+                <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">
+                  <%= plan.durationMonths %> Month(s)
+                </span>
+              </div>
+              <div style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 20px;">
+                <%= plan.price %> <span style="font-size: 14px; color: #a1a1aa; font-weight: 600;">EGP</span>
+              </div>
+              <div style="display: flex; gap: 10px; border-top: 1px solid #27272a; padding-top: 16px;">
+                <a href="/edit-plan/<%= plan.id %>" style="flex: 1; text-align: center; background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 8px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 13px;">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </a>
+                <form action="/delete-plan" method="POST" style="flex: 1; margin: 0;">
+                  <input type="hidden" name="planId" value="<%= plan.id %>">
+                  <button type="submit" style="width: 100%; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function toggleAdminMenu() {
+      const submenu = document.getElementById('admin-submenu');
+      const arrow = document.getElementById('admin-arrow');
+      if (submenu.style.display === 'none') {
+        submenu.style.display = 'flex';
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        submenu.style.display = 'none';
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+  </script>
+</body>
+</html>

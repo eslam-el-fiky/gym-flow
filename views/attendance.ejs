@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance & Daily Logs - GymFlow Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Flatpickr Datepicker CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body style="margin: 0; background-color: #09090b; font-family: sans-serif; color: #fff;">
+  <% 
+    function formatDate(dateStr) {
+      if (!dateStr) return 'N/A';
+      const parts = dateStr.split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return dateStr;
+    }
+  %>
+  <div class="app-layout" style="display: flex;">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" style="background: #18181b; color: #fff; width: 260px; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; position: fixed; top: 0; left: 0; box-sizing: border-box; border-right: 1px solid #27272a;">
+      <div>
+        <div class="brand" style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+          <i class="fa-solid fa-bolt brand-icon" style="color: #f59e0b; font-size: 24px;"></i>
+          <h2 style="font-size: 20px; font-weight: 800; margin: 0;">GYM<span style="color: #f59e0b;">FLOW</span></h2>
+        </div>
+
+        <nav class="nav-menu" style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="/add-member" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-user-plus"></i> Add Member
+          </a>
+
+          <a href="/memberships" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-id-card"></i> Membership Plans
+          </a>
+
+          <a href="/settings" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+
+          <div class="admin-section" style="margin-top: 10px;">
+            <div class="admin-toggle" onclick="toggleAdminMenu()" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 8px; color: #fff; background: #27272a; cursor: pointer; font-weight: 600;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fa-solid fa-user-shield" style="color: #f59e0b;"></i> Admin
+              </div>
+              <i class="fa-solid fa-chevron-down" id="admin-arrow" style="font-size: 12px; transform: rotate(180deg); transition: transform 0.3s;"></i>
+            </div>
+
+            <div id="admin-submenu" style="display: flex; flex-direction: column; gap: 6px; padding-left: 20px; margin-top: 8px; border-left: 2px solid #3f3f46;">
+              <a href="/overview" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-border-all"></i> Overview
+              </a>
+              <a href="/payments" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-wallet"></i> Payments
+              </a>
+              <a href="/attendance" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #f59e0b; text-decoration: none; font-size: 14px; font-weight: 700;">
+                <i class="fa-solid fa-calendar-check"></i> Attendance
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #27272a; padding-top: 20px;">
+        <div class="user-profile" style="display: flex; align-items: center; gap: 12px;">
+          <div class="avatar" style="width: 38px; height: 38px; background: #f59e0b; color: #000; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">M</div>
+          <div class="user-info">
+            <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #fff;">Eslam ElFiky</h4>
+          </div>
+        </div>
+
+        <a href="/admin-logout" class="btn-logout" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px 16px; border-radius: 8px; width: 100%; text-decoration: none; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px;">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-left: 260px; padding: 40px; width: calc(100% - 260px); box-sizing: border-box;">
+      <div style="margin-bottom: 30px;">
+        <h2 style="font-weight: 700; color: #fff; font-size: 24px; margin: 0 0 6px 0;">Attendance & Daily Registrations</h2>
+        <p style="color: #a1a1aa; margin: 0; font-size: 14px;">Select a specific date to view scanner attendance logs and new subscriptions.</p>
+      </div>
+
+      <!-- Quick Scanner Box -->
+      <div style="background: #18181b; border: 1px solid #22c55e; border-radius: 12px; padding: 20px; margin-bottom: 25px; display: flex; gap: 15px; align-items: center;">
+        <div style="flex: 1;">
+          <label style="display: block; color: #22c55e; font-size: 13px; font-weight: 700; margin-bottom: 6px;"><i class="fa-solid fa-barcode"></i> Live Scanner Input (امسح الكود أو اكتب الـ ID واضغط Enter)</label>
+          <input type="number" id="quickMemberId" autofocus placeholder="اكتب ID العضو هنا..." style="width: 100%; background: #09090b; border: 1px solid #27272a; padding: 10px 14px; border-radius: 8px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+        </div>
+        <div style="padding-top: 22px;">
+          <button type="button" id="scanBtn" style="background: #22c55e; color: #000; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <i class="fa-solid fa-check"></i> تسجيل حضور
+          </button>
+        </div>
+      </div>
+
+      <!-- Date Search Form -->
+      <form action="/attendance" method="GET" style="background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 20px; display: flex; gap: 20px; align-items: flex-end; margin-bottom: 30px;">
+        <div style="flex: 1;">
+          <label style="display: block; color: #a1a1aa; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Select Date for Logs (DD-MM-YYYY)</label>
+          <input type="text" id="searchDate" name="searchDate" value="<%= locals.searchDate ? searchDate : '' %>" placeholder="Select Date" required style="width: 100%; background: #09090b; border: 1px solid #27272a; padding: 10px 14px; border-radius: 8px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+        </div>
+        <div>
+          <button type="submit" style="background: #f59e0b; color: #000; border: none; padding: 11px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <i class="fa-solid fa-magnifying-glass"></i> View Logs
+          </button>
+        </div>
+      </form>
+
+      <% if (!locals.searchDate || searchDate === '') { %>
+        <div style="background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 50px; text-align: center; color: #71717a;">
+          <i class="fa-solid fa-calendar-check" style="font-size: 40px; color: #f59e0b; margin-bottom: 15px; display: block;"></i>
+          <h3 style="color: #fff; margin: 0 0 8px 0; font-size: 18px;">Please select a date</h3>
+          <p style="margin: 0; font-size: 14px;">Choose a day above and click View Logs to see scanner attendance and new subscriptions.</p>
+        </div>
+      <% } else { %>
+        
+        <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+          <button onclick="switchAttTab('attendance')" id="btn-att" style="background: #27272a; border: 2px solid #22c55e; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-users-viewfinder"></i> Scanner Attendance (<%= locals.attendanceList ? attendanceList.length : 0 %>)
+          </button>
+          <button onclick="switchAttTab('new-subs')" id="btn-subs" style="background: #18181b; border: 1px solid #27272a; color: #a1a1aa; padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-user-plus"></i> New Subscriptions Today (<%= locals.newMembersList ? newMembersList.length : 0 %>)
+          </button>
+        </div>
+
+        <!-- 1. Attendance Table -->
+        <div id="section-attendance" style="background: #18181b; border: 1px solid #27272a; border-radius: 12px; overflow: hidden;">
+          <div style="padding: 20px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #22c55e;"><i class="fa-solid fa-scanner"></i> Members Scanned In on <%= formatDate(searchDate) %></h3>
+            <span style="color: #a1a1aa; font-size: 13px;">Gym Entrance Logs</span>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+              <thead>
+                <tr style="background: #121215; color: #a1a1aa; border-bottom: 1px solid #27272a;">
+                  <th style="padding: 14px 18px;">ID</th>
+                  <th style="padding: 14px 18px;">Member Name</th>
+                  <th style="padding: 14px 18px;">Phone</th>
+                  <th style="padding: 14px 18px;">Membership Status & Days Left</th>
+                  <th style="padding: 14px 18px;">Check-in Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (!locals.attendanceList || attendanceList.length === 0) { %>
+                  <tr>
+                    <td colspan="5" style="padding: 40px; text-align: center; color: #71717a; font-size: 15px;">
+                      No attendance records found for this date.
+                    </td>
+                  </tr>
+                <% } else { %>
+                  <% attendanceList.forEach(member => { %>
+                    <tr style="border-bottom: 1px solid #27272a;">
+                      <td style="padding: 14px 18px; color: #f59e0b; font-weight: 700;">#<%= member.id %></td>
+                      <td style="padding: 14px 18px; font-weight: 600; color: #fff;"><%= member.name %></td>
+                      <td style="padding: 14px 18px; color: #a1a1aa;"><%= member.phone || 'N/A' %></td>
+                      <td style="padding: 14px 18px;">
+                        <span style="background: rgba(34, 197, 94, 0.15); color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+                          ينتهي: <%= formatDate(member.endDate) %> (<%= member.daysLeft > 0 ? member.daysLeft + ' يوم متبقي' : 'منتهي' %>)
+                        </span>
+                      </td>
+                      <td style="padding: 14px 18px; color: #a1a1aa;"><%= formatDate(member.startDate) %></td>
+                    </tr>
+                  <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. New Subscriptions Table -->
+        <div id="section-new-subs" style="display: none; background: #18181b; border: 1px solid #27272a; border-radius: 12px; overflow: hidden;">
+          <div style="padding: 20px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #f59e0b;"><i class="fa-solid fa-user-plus"></i> New Subscriptions Registered on <%= formatDate(searchDate) %></h3>
+            <span style="color: #a1a1aa; font-size: 13px;"><%= locals.newMembersList ? newMembersList.length : 0 %> new members</span>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+              <thead>
+                <tr style="background: #121215; color: #a1a1aa; border-bottom: 1px solid #27272a;">
+                  <th style="padding: 14px 18px;">ID</th>
+                  <th style="padding: 14px 18px;">Member Name</th>
+                  <th style="padding: 14px 18px;">Phone</th>
+                  <th style="padding: 14px 18px;">Duration / Section</th>
+                  <th style="padding: 14px 18px;">Paid / Remaining</th>
+                  <th style="padding: 14px 18px;">Start Date</th>
+                  <th style="padding: 14px 18px;">End Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (!locals.newMembersList || newMembersList.length === 0) { %>
+                  <tr>
+                    <td colspan="7" style="padding: 40px; text-align: center; color: #71717a; font-size: 15px;">
+                      No new subscriptions registered on this date.
+                    </td>
+                  </tr>
+                <% } else { %>
+                  <% newMembersList.forEach(member => { %>
+                    <tr style="border-bottom: 1px solid #27272a;">
+                      <td style="padding: 14px 18px; color: #f59e0b; font-weight: 700;">#<%= member.id %></td>
+                      <td style="padding: 14px 18px; font-weight: 600; color: #fff;"><%= member.name %></td>
+                      <td style="padding: 14px 18px; color: #a1a1aa;"><%= member.phone || 'N/A' %></td>
+                      <td style="padding: 14px 18px; color: #fff;">
+                        <% if (member.section && member.section !== '') { %>
+                          <span style="background: rgba(168, 85, 247, 0.15); color: #c084fc; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+                            <%= member.section %> Days
+                          </span>
+                        <% } else { %>
+                          <span style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+                            <%= member.durationMonths || 1 %> Month(s)
+                          </span>
+                        <% } %>
+                      </td>
+                      <td style="padding: 14px 18px;">
+                        <span style="color: #22c55e; font-weight: 700;"><%= member.paidAmount %> EGP</span>
+                        <% if (member.remainingAmount > 0) { %>
+                          <span style="color: #ef4444; font-size: 12px; display: block; font-weight: 600;">Rem: <%= member.remainingAmount %> EGP</span>
+                        <% } %>
+                      </td>
+                      <td style="padding: 14px 18px; color: #a1a1aa;"><%= formatDate(member.startDate) %></td>
+                      <td style="padding: 14px 18px; color: #a1a1aa;"><%= formatDate(member.endDate) %></td>
+                    </tr>
+                  <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      <% } %>
+    </main>
+  </div>
+
+  <!-- Custom Professional Center Modal with Voice and Table Details -->
+  <div id="proScanModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(6px); z-index: 99999; align-items: center; justify-content: center;">
+    <div style="background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 35px; width: 100%; max-width: 480px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); text-align: center; box-sizing: border-box; animation: zoomIn 0.25s ease-out;">
+      
+      <!-- Icon / Status -->
+      <div id="modalIconBox" style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-size: 32px; background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 2px solid rgba(34, 197, 94, 0.3);">
+        <i id="modalIcon" class="fa-solid fa-user-check"></i>
+      </div>
+
+      <!-- Title -->
+      <h3 id="modalTitle" style="margin: 0 0 6px 0; font-size: 22px; font-weight: 800; color: #fff;">تم تسجيل الحضور بنجاح</h3>
+      <p style="margin: 0 0 20px 0; font-size: 13px; color: #a1a1aa;">بيانات العضو وحالة الاشتراك الحالية</p>
+
+      <!-- Details Table inside Modal -->
+      <div style="background: #09090b; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; margin-bottom: 25px; text-align: left;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tbody>
+            <tr style="border-bottom: 1px solid #27272a;">
+              <td style="padding: 12px 16px; color: #a1a1aa; font-weight: 600;"><i class="fa-solid fa-id-badge" style="color: #f59e0b; margin-left: 6px;"></i> Member ID</td>
+              <td id="mId" style="padding: 12px 16px; color: #f59e0b; font-weight: 700; text-align: right;">-</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #27272a;">
+              <td style="padding: 12px 16px; color: #a1a1aa; font-weight: 600;"><i class="fa-solid fa-user" style="color: #3b82f6; margin-left: 6px;"></i> Name</td>
+              <td id="mName" style="padding: 12px 16px; color: #fff; font-weight: 700; text-align: right;">-</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #27272a;">
+              <td style="padding: 12px 16px; color: #a1a1aa; font-weight: 600;"><i class="fa-solid fa-phone" style="color: #a855f7; margin-left: 6px;"></i> Phone</td>
+              <td id="mPhone" style="padding: 12px 16px; color: #e4e4e7; text-align: right;">-</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #27272a;">
+              <td style="padding: 12px 16px; color: #a1a1aa; font-weight: 600;"><i class="fa-solid fa-calendar-days" style="color: #f59e0b; margin-left: 6px;"></i> Expires On</td>
+              <td id="mExpiry" style="padding: 12px 16px; color: #e4e4e7; text-align: right;">-</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px; color: #a1a1aa; font-weight: 600;"><i class="fa-solid fa-clock" style="color: #22c55e; margin-left: 6px;"></i> Days Left / Status</td>
+              <td id="mDaysLeft" style="padding: 12px 16px; text-align: right; font-weight: 700;">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Button -->
+      <button onclick="closeProModal()" style="background: #22c55e; color: #000; border: none; padding: 14px 24px; border-radius: 10px; font-weight: 800; width: 100%; cursor: pointer; font-size: 15px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4); transition: transform 0.1s;">
+        حسناً (OK)
+      </button>
+    </div>
+  </div>
+
+  <style>
+    @keyframes zoomIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+
+  <script>
+    function toggleAdminMenu() {
+      const submenu = document.getElementById('admin-submenu');
+      const arrow = document.getElementById('admin-arrow');
+      if (submenu.style.display === 'none') {
+        submenu.style.display = 'flex';
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        submenu.style.display = 'none';
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function switchAttTab(tab) {
+      const btnAtt = document.getElementById('btn-att');
+      const btnSubs = document.getElementById('btn-subs');
+      const secAtt = document.getElementById('section-attendance');
+      const secSubs = document.getElementById('section-new-subs');
+
+      if (tab === 'attendance') {
+        btnAtt.style.background = '#27272a';
+        btnAtt.style.border = '2px solid #22c55e';
+        btnAtt.style.color = '#fff';
+
+        btnSubs.style.background = '#18181b';
+        btnSubs.style.border = '1px solid #27272a';
+        btnSubs.style.color = '#a1a1aa';
+
+        secAtt.style.display = 'block';
+        secSubs.style.display = 'none';
+      } else {
+        btnSubs.style.background = '#27272a';
+        btnSubs.style.border = '2px solid #f59e0b';
+        btnSubs.style.color = '#fff';
+
+        btnAtt.style.background = '#18181b';
+        btnAtt.style.border = '1px solid #27272a';
+        btnAtt.style.color = '#a1a1aa';
+
+        secSubs.style.display = 'block';
+        secAtt.style.display = 'none';
+      }
+    }
+
+    flatpickr("#searchDate", { dateFormat: "Y-m-d", altInput: true, altFormat: "d-m-Y" });
+
+    function showScanModal(member, isSuccess = true, errorMsg = '') {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance();
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+
+        if (isSuccess) {
+          utterance.text = "Welcome Coach";
+          utterance.lang = 'en-US';
+        } else {
+          utterance.text = errorMsg.includes('مسبقاً') ? "Already checked in today" : "Error";
+          utterance.lang = 'en-US';
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(isSuccess ? 800 : 400, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.2);
+      } catch (e) {
+        console.log("Audio not supported");
+      }
+
+      const modal = document.getElementById('proScanModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalIconBox = document.getElementById('modalIconBox');
+      const modalIcon = document.getElementById('modalIcon');
+      
+      const mId = document.getElementById('mId');
+      const mName = document.getElementById('mName');
+      const mPhone = document.getElementById('mPhone');
+      const mExpiry = document.getElementById('mExpiry');
+      const mDaysLeft = document.getElementById('mDaysLeft');
+
+      if (isSuccess && member) {
+        modalTitle.textContent = "تم تسجيل الحضور بنجاح";
+        modalIconBox.style.background = "rgba(34, 197, 94, 0.15)";
+        modalIconBox.style.color = "#22c55e";
+        modalIconBox.style.borderColor = "rgba(34, 197, 94, 0.3)";
+        modalIcon.className = "fa-solid fa-user-check";
+
+        mId.textContent = `#${member.id}`;
+        mName.textContent = member.name;
+        mPhone.textContent = member.phone;
+        mExpiry.textContent = member.endDate;
+        
+        if (member.daysLeft > 0) {
+          mDaysLeft.innerHTML = `<span style="color: #22c55e;">${member.daysLeft} يوم متبقي</span>`;
+        } else {
+          mDaysLeft.innerHTML = `<span style="color: #ef4444;">منتهي</span>`;
+        }
+      } else {
+        modalTitle.textContent = "تنبيه / خطأ في التسجيل";
+        modalIconBox.style.background = "rgba(239, 68, 68, 0.15)";
+        modalIconBox.style.color = "#ef4444";
+        modalIconBox.style.borderColor = "rgba(239, 68, 68, 0.3)";
+        modalIcon.className = "fa-solid fa-triangle-exclamation";
+
+        mId.textContent = member ? `#${member.id}` : "-";
+        mName.textContent = member ? member.name : "-";
+        mPhone.textContent = member ? member.phone : "-";
+        mExpiry.textContent = member ? member.endDate : "-";
+        mDaysLeft.innerHTML = `<span style="color: #ef4444; font-size: 13px;">${errorMsg || 'مكتمل مسبقاً'}</span>`;
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    function closeProModal() {
+      document.getElementById('proScanModal').style.display = 'none';
+      const scanInput = document.getElementById('quickMemberId');
+      if (scanInput) {
+        scanInput.value = '';
+        scanInput.focus();
+      }
+    }
+
+    const scanInput = document.getElementById('quickMemberId');
+    const scanBtn = document.getElementById('scanBtn');
+
+    function processScan() {
+      const memberId = scanInput.value.trim();
+      if (!memberId) return;
+
+      fetch('/api/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ memberId: memberId })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showScanModal(data.member, true);
+        } else {
+          showScanModal(data.member || null, false, data.message);
+          scanInput.value = '';
+        }
+      })
+      .catch(err => {
+        console.error('Scan error:', err);
+        showScanModal(null, false, 'حدث خطأ في الاتصال بالسيرفر');
+      });
+    }
+
+    if (scanBtn) scanBtn.addEventListener('click', processScan);
+    if (scanInput) {
+      scanInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          processScan();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

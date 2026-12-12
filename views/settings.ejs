@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings - GymFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="margin: 0; background-color: #09090b; font-family: sans-serif; color: #fff;">
+  <div class="app-layout" style="display: flex;">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" style="background: #18181b; color: #fff; width: 260px; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; position: fixed; top: 0; left: 0; box-sizing: border-box; border-right: 1px solid #27272a;">
+      <div>
+        <div class="brand" style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+          <i class="fa-solid fa-bolt brand-icon" style="color: #f59e0b; font-size: 24px;"></i>
+          <h2 style="font-size: 20px; font-weight: 800; margin: 0;">GYM<span style="color: #f59e0b;">FLOW</span></h2>
+        </div>
+
+        <nav class="nav-menu" style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="/add-member" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-user-plus"></i> Add Member
+          </a>
+
+          <a href="/memberships" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-id-card"></i> Membership Plans
+          </a>
+
+          <a href="/settings" class="nav-link" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #fff; background: #27272a; text-decoration: none; font-weight: 600;">
+            <i class="fa-solid fa-gear" style="color: #f59e0b;"></i> Settings
+          </a>
+
+          <div class="admin-section" style="margin-top: 10px;">
+            <div class="admin-toggle" onclick="toggleAdminMenu()" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 8px; color: #a1a1aa; cursor: pointer; font-weight: 600;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <i class="fa-solid fa-user-shield"></i> Admin
+              </div>
+              <i class="fa-solid fa-chevron-down" id="admin-arrow" style="font-size: 12px; transition: transform 0.3s;"></i>
+            </div>
+
+            <div id="admin-submenu" style="display: flex; flex-direction: column; gap: 6px; padding-left: 20px; margin-top: 8px; border-left: 2px solid #3f3f46;">
+              <a href="/overview" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-border-all"></i> Overview
+              </a>
+              <a href="/payments" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-wallet"></i> Payments
+              </a>
+              <a href="/attendance" class="nav-link" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; color: #a1a1aa; text-decoration: none; font-size: 14px;">
+                <i class="fa-solid fa-calendar-check"></i> Attendance
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #27272a; padding-top: 20px;">
+        <div class="user-profile" style="display: flex; align-items: center; gap: 12px;">
+          <div class="avatar" style="width: 38px; height: 38px; background: #f59e0b; color: #000; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">M</div>
+          <div class="user-info">
+            <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #fff;">Eslam ElFiky</h4>
+          </div>
+        </div>
+
+        <button class="btn-logout" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px 16px; border-radius: 8px; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px;">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-left: 260px; padding: 40px; width: calc(100% - 260px); box-sizing: border-box;">
+      <div style="margin-bottom: 30px;">
+        <h2 style="font-weight: 700; color: #fff; font-size: 24px; margin: 0 0 6px 0;">Settings & Credentials</h2>
+        <p style="color: #a1a1aa; margin: 0; font-size: 14px;">Update admin username and password securely.</p>
+      </div>
+
+      <div style="background: #18181b; padding: 30px; border-radius: 12px; border: 1px solid #27272a; max-width: 650px;">
+        
+        <% if (errorMessage) { %>
+          <div style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 20px;">
+            <i class="fa-solid fa-triangle-exclamation"></i> <%= errorMessage %>
+          </div>
+        <% } %>
+
+        <% if (successMessage) { %>
+          <div style="background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 20px;">
+            <i class="fa-solid fa-circle-check"></i> <%= successMessage %>
+          </div>
+        <% } %>
+
+        <form action="/settings" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+          
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #a1a1aa;">Gym Name</label>
+            <input type="text" name="gymName" value="GymFlow Elite" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+          </div>
+
+          <hr style="border: none; border-top: 1px solid #27272a; margin: 5px 0;">
+
+          <h3 style="font-size: 16px; color: #f59e0b; margin: 0;">Admin Credentials Management</h3>
+
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #a1a1aa;">New Admin Username (Leave blank to keep)</label>
+            <input type="text" name="adminUsername" value="" placeholder="Enter new username" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+          </div>
+
+          <div style="display: flex; gap: 16px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #ef4444;">Current Password *</label>
+              <input type="password" name="oldPassword" value="" placeholder="Enter current password" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #22c55e;">New Password</label>
+              <input type="password" name="newPassword" value="" placeholder="Enter new password" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #09090b; color: #fff; box-sizing: border-box;">
+            </div>
+          </div>
+
+          <button type="submit" style="background: #f59e0b; color: #000; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; margin-top: 10px;">
+            <i class="fa-solid fa-floppy-disk"></i> Update Admin Settings
+          </button>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function toggleAdminMenu() {
+      const submenu = document.getElementById('admin-submenu');
+      const arrow = document.getElementById('admin-arrow');
+      if (submenu.style.display === 'none') {
+        submenu.style.display = 'flex';
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        submenu.style.display = 'none';
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+  </script>
+</body>
+</html>
