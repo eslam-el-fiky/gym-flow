@@ -1,13 +1,19 @@
 const { Sequelize } = require('sequelize');
 
-const dialect = process.env.DB_DIALECT || 'mysql';
+const dialect = process.env.DB_DIALECT || 'sqlite';
 const databaseUrl = process.env.DATABASE_URL;
 
 if (databaseUrl && dialect !== 'postgres') {
     throw new Error('DATABASE_URL is only supported with DB_DIALECT=postgres.');
 }
 
-const sequelize = databaseUrl
+const sequelize = dialect === 'sqlite'
+    ? new Sequelize({
+        dialect: 'sqlite',
+        storage: process.env.DB_STORAGE || '/tmp/gymflow.sqlite',
+        logging: false
+    })
+    : databaseUrl
     ? new Sequelize(databaseUrl, {
         dialect,
         logging: false,

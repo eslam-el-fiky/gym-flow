@@ -94,18 +94,24 @@ cron.schedule('0 0 * * *', async () => {
 
 // ربط الجداول وقاعدة البيانات ثم تشغيل السيرفر على أي بورت فاضي (0 = النظام يختار)
 // "ready" بيرجع رقم البورت الفعلي لما السيرفر يجهز
-const ready = sequelize.sync()
-  .then(() => new Promise((resolve, reject) => {
-    const server = app.listen(PORT, HOST, () => {
-      const port = server.address().port;
-      console.log(`🚀 GymFlow Server is running successfully on port ${port}`);
-      resolve(port);
+const ready = async () => {
+  await sequelize.sync();
+  return app;
+};
+
+if (require.main === module) {
+  ready()
+    .then(() => {
+      const server = app.listen(PORT, HOST, () => {
+        const port = server.address().port;
+        console.log(`🚀 GymFlow Server is running successfully on port ${port}`);
+      });
+      server.on('error', err => showFatal('GymFlow Server/Database error', err));
+    })
+    .catch(err => {
+      showFatal('GymFlow Server/Database error', err);
+      process.exitCode = 1;
     });
-    server.on('error', reject);
-  }))
-  .catch(err => {
-    showFatal('GymFlow Server/Database error', err);
-    throw err;
-  });
+}
 
 module.exports = { app, ready };
