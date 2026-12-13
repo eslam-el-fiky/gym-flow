@@ -13,7 +13,6 @@
         "productName": "GymFlow",
         "directories": {
             "output": "dist"
-
         },
         "files": [
             "**/*",
@@ -23,9 +22,11 @@
             "controllers/**/*",
             "routes/**/*",
             "util/**/*"
-        ], 
-        "asarUnpack": ["node_modules/sqlite3/**"]
-},
+        ],
+        "asarUnpack": [
+            "node_modules/sqlite3/**"
+        ]
+    },
     "keywords": [],
     "author": "",
     "license": "ISC",
@@ -36,6 +37,7 @@
         "express-session": "^1.19.0",
         "mysql2": "^3.24.6",
         "node-cron": "^4.6.0",
+        "pg": "^8.23.1",
         "sequelize": "^6.37.8",
         "sqlite3": "^6.0.1"
     },

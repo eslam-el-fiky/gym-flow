@@ -31,6 +31,14 @@ payment, and administration screens, and uses MySQL.
 To launch the Electron entry point, use `npm run electron`. To build the
 desktop package, use `npm run build`.
 
+## Free web deployment
+
+The web version can run as a Render Free service with a free Neon PostgreSQL
+database. Set `DB_DIALECT=postgres`, `DATABASE_URL`, `HOST=0.0.0.0`, private
+`ADMIN_USERNAME`/`ADMIN_PASSWORD`, and a strong `SESSION_SECRET`. The desktop
+Electron build remains a separate local application. Render's free web
+service can sleep when idle.
+
 ## Project layout
 
 - `controllers/`, `models/`, `routes/`, and `util/`: application logic and data

@@ -23,6 +23,8 @@ const Membership = require('./models/membership');
 const adminRoutes = require('./routes/members');
 
 const app = express();
+const PORT = Number(process.env.PORT) || 0;
+const HOST = process.env.HOST || '127.0.0.1';
 
 // عرض أي خطأ للمستخدم بدل ما يختفي (مهم في نسخة الـ exe)
 function showFatal(title, err) {
@@ -55,6 +57,10 @@ app.use((req, res, next) => {
   res.locals.isAuthenticated = req.session.isAdminLoggedIn || false;
   res.locals.path = req.path;
   next();
+});
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
 });
 
 // توجيه المسارات الرئيسية للآدمن والأعضاء
@@ -90,7 +96,7 @@ cron.schedule('0 0 * * *', async () => {
 // "ready" بيرجع رقم البورت الفعلي لما السيرفر يجهز
 const ready = sequelize.sync()
   .then(() => new Promise((resolve, reject) => {
-    const server = app.listen(0, '127.0.0.1', () => {
+    const server = app.listen(PORT, HOST, () => {
       const port = server.address().port;
       console.log(`🚀 GymFlow Server is running successfully on port ${port}`);
       resolve(port);
